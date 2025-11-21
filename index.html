@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA Professional Portfolio | Chartered Accountant Services</title>
+    <meta name="description" content="Professional Chartered Accountant offering audit, taxation, GST advisory, and financial consulting services for businesses and HNIs in India">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="CA Professional Portfolio | Chartered Accountant Services">
+    <meta property="og:description" content="Professional Chartered Accountant offering audit, taxation, GST advisory, and financial consulting services">
+    <meta property="og:type" content="website">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "[CA Full Name]",
+        "jobTitle": "Chartered Accountant",
+        "description": "Professional Chartered Accountant providing comprehensive financial and advisory services",
+        "memberOf": {
+            "@type": "Organization",
+            "name": "ICAI",
+            "description": "The Institute of Chartered Accountants of India"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Professional Services",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Statutory Audit"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Taxation Advisory"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+    
+    <!-- Tailwind CSS CDN with critical custom styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Critical Custom Styles -->
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Print styles for resume */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            .print-container {
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .print-section {
+                margin-bottom: 1cm !important;
+                page-break-inside: avoid;
+            }
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        /* Custom animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Loading states */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased">
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm no-print">
+        <nav class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 15L12 18M12 18L15 21M12 18L9 21M8 8H16M8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8M8 8V11C8 13.2091 9.79086 15 12 15C14.2091 15 16 13.2091 16 11V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h1 class="text-lg font-bold text-primary">CA [Full Name]</h1>
+                        <p class="text-xs text-gray-600">Chartered Accountant</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-gray-700 hover:text-primary transition">Services</a>
+                    <a href="#experience" class="text-gray-700 hover:text-primary transition">Experience</a>
+                    <a href="#case-studies" class="text-gray-700 hover:text-primary transition">Case Studies</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition">Contact</a>
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg bg-gray-100" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-4 pb-4">
+                <a href="#services" class="block text-gray-700 hover:text-primary transition" onclick="toggleMobileMenu()">Services</a>
+                <a href="#experience" class="block text-gray-700 hover:text-primary transition" onclick="toggleMobileMenu()">Experience</a>
+                <a href="#case-studies" class="block text-gray-700 hover:text-primary transition" onclick="toggleMobileMenu()">Case Studies</a>
+                <a href="#contact" class="block text-gray-700 hover:text-primary transition" onclick="toggleMobileMenu()">Contact</a>
+                <button onclick="toggleDarkMode()" class="flex items-center space-x-2 text-gray-700">
+                    <span>Toggle Dark Mode</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary to-secondary text-white py-20 no-print">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Expert Chartered Accountant Services</h2>
+                    <p class="text-xl mb-8 text-blue-100">Providing comprehensive financial solutions for businesses and high-net-worth individuals with ₹50L+ in tax advisory and compliance savings delivered.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#contact" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition text-center">
+                            Schedule Consultation
+                        </a>
+                        <button onclick="downloadResume()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition">
+                            Download Resume
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-2/5">
+                    <!-- Professional headshot placeholder -->
+                    <div class="bg-blue-200 rounded-full w-64 h-64 mx-auto flex items-center justify-center">
+                        <svg class="w-32 h-32 text-primary" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50 no-print">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Professional Services</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Statutory Audit</h3>
+                    <ul class="text-gray-600 mb-4 space-y-2">
+                        <li>• Comprehensive financial statement verification</li>
+                        <li>• Regulatory compliance assurance</li>
+                        <li>• Internal control evaluation</li>
+                    </ul>
+                    <div class="text-sm text-primary font-semibold">
+                        Indicative fees: ₹40,000 – ₹1,00,000
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Taxation Advisory</h3>
+                    <ul class="text-gray-600 mb-4 space-y-2">
+                        <li>• Direct & Indirect tax planning</li>
+                        <li>• Tax return filing & compliance</li>
+                        <li>• International taxation</li>
+                    </ul>
+                    <div class="text-sm text-primary font-semibold">
+                        Indicative fees: ₹25,000 – ₹75,000
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">GST Advisory</h3>
+                    <ul class="text-gray-600 mb-4 space-y-2">
+                        <li>• GST registration & return filing</li>
+                        <li>• Input tax credit optimization</li>
+                        <li>• GST audit & assessment</li>
+                    </ul>
+                    <div class="text-sm text-primary font-semibold">
+                        Indicative fees: ₹15,000 – ₹50,000
+                    </div>
+                </div>
+
+                <!-- Additional services in similar format -->
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-3">Corporate Compliance</h3>
+                    <p class="text-gray-600">ROC filings, board meetings, annual returns</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-3">Financial Advisory</h3>
+                    <p class="text-gray-600">Business valuation, fundraising, M&A support</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-3">CFO-as-a-Service</h3>
+                    <p class="text-gray-600">Part-time CFO services for growing businesses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Credentials -->
+    <section id="experience" class="py-20 no-print">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Experience & Credentials</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline -->
+                <div class="space-y-8">
+                    <!-- Experience Item 1 -->
+                    <div class="flex">
+                        <div class="flex flex-col items-center mr-4">
+                            <div class="w-4 h-4 bg-primary rounded-full"></div>
+                            <div class="w-1 h-full bg-gray-300"></div>
+                        </div>
+                        <div class="flex-1 pb-8">
+                            <h3 class="text-xl font-semibold">Senior Chartered Accountant</h3>
+                            <p class="text-primary font-medium">[Current/Last Firm Name] • [Year] - Present</p>
+                            <p class="text-gray-600 mt-2">Leading audit engagements and providing strategic tax advisory services to clients across manufacturing, IT, and service sectors.</p>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 2 -->
+                    <div class="flex">
+                        <div class="flex flex-col items-center mr-4">
+                            <div class="w-4 h-4 bg-primary rounded-full"></div>
+                            <div class="w-1 h-full bg-gray-300"></div>
+                        </div>
+                        <div class="flex-1 pb-8">
+                            <h3 class="text-xl font-semibold">Chartered Accountant</h3>
+                            <p class="text-primary font-medium">[Previous Firm Name] • [Year] - [Year]</p>
+                            <p class="text-gray-600 mt-2">Managed statutory audits and tax compliance for diverse client portfolio, delivering average tax savings of 15%.</p>
+                        </div>
+                    </div>
+
+                    <!-- Articleship -->
+                    <div class="flex">
+                        <div class="flex flex-col items-center mr-4">
+                            <div class="w-4 h-4 bg-primary rounded-full"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-semibold">Articleship</h3>
+                            <p class="text-primary font-medium">[Articleship Firm Name] • [Year] - [Year]</p>
+                            <p class="text-gray-600 mt-2">Comprehensive training in audit, taxation, and accounting standards under expert guidance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credentials -->
+                <div class="mt-12 grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Professional Credentials</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                ICAI Membership No: XXXXXX
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                GST Practitioner
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Insolvency Professional
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Trust Signals</h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li>• ICAI Member in Good Standing</li>
+                            <li>• Confidentiality Assured</li>
+                            <li>• Client References Available</li>
+                            <li>• Professional Indemnity Insured</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="case-studies" class="py-20 bg-gray-50 no-print">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Selected Engagements</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Case Study 1 -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3">Manufacturing Company Tax Optimization</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <h4 class="font-semibold text-primary">Challenge</h4>
+                            <p class="text-gray-600">High effective tax rate impacting profitability</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Approach</h4>
+                            <p class="text-gray-600">Comprehensive tax planning and credit optimization</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Outcome</h4>
+                            <p class="text-gray-600">Reduced tax outflow by ₹28 lakh annually</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3">Startup Funding Support</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <h4 class="font-semibold text-primary">Challenge</h4>
+                            <p class="text-gray-600">Early-stage startup seeking Series A funding</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Approach</h4>
+                            <p class="text-gray-600">Financial restructuring and investor-ready reporting</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Outcome</h4>
+                            <p class="text-gray-600">Successfully secured ₹5 crore funding</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3">GST Compliance Turnaround</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <h4 class="font-semibold text-primary">Challenge</h4>
+                            <p class="text-gray-600">Multiple GST notices and compliance issues</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Approach</h4>
+                            <p class="text-gray-600">Compliance audit and representation before authorities</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary">Outcome</h4>
+                            <p class="text-gray-600">Resolved all notices, saved ₹12 lakh in penalties</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 no-print">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Schedule a Consultation</h2>
+            
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">Company</label>
+                            <input type="text" id="company" name="company" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-700 mb-2">Service Interested In</label>
+                            <select id="service" name="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Select a service</option>
+                                <option value="audit">Statutory Audit</option>
+                                <option value="tax">Taxation Advisory</option>
+                                <option value="gst">GST Advisory</option>
+                                <option value="compliance">Corporate Compliance</option>
+                                <option value="cfo">CFO Services</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Brief Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-800 transition">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-primary mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                                <span>+91 XXXXX XXXXX</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-primary mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                <span>email@example.com</span>
+                            </div>
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-primary mr-3 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span>Office Address, City, State - PIN Code<br>India</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <button onclick="downloadVCard()" class="w-full text-left text-primary hover:underline">
+                                Download Contact (vCard)
+                            </button>
+                            <button onclick="downloadResume()" class="w-full text-left text-primary hover:underline">
+                                Download Professional Resume
+                            </button>
+                            <a href="#services" class="block text-primary hover:underline">
+                                View Service Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-12 no-print">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">CA [Full Name]</h3>
+                    <p class="text-blue-100">Professional Chartered Accountant providing trusted financial advisory and compliance services.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect</h3>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-blue-100 hover:text-white transition">LinkedIn</a>
+                        <a href="#" class="block text-blue-100 hover:text-white transition">ICAI Directory</a>
+                        <a href="#contact" class="block text-blue-100 hover:text-white transition">Contact</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                    <p class="text-blue-100 text-sm">
+                        ICAI Membership: XXXXXX<br>
+                        GST Practitioner Registration: XXXXXX<br>
+                        © 2024 CA [Full Name]. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Printable Resume Section -->
+    <div id="printableResume" class="print-only print-container bg-white text-black p-8" style="display: none;">
+        <div class="max-w-4xl mx-auto">
+            <!-- Resume Header -->
+            <div class="text-center border-b-2 border-gray-300 pb-6 mb-6 print-section">
+                <h1 class="text-3xl font-bold mb-2">CA [Full Name]</h1>
+                <p class="text-lg text-gray-600 mb-4">Chartered Accountant</p>
+                <div class="flex justify-center space-x-6 text-sm">
+                    <span>+91 XXXXX XXXXX</span>
+                    <span>email@example.com</span>
+                    <span>ICAI: XXXXXX</span>
+                </div>
+            </div>
+
+            <!-- Professional Summary -->
+            <div class="mb-6 print-section">
+                <h2 class="text-xl font-bold mb-3 border-b border-gray-300">Professional Summary</h2>
+                <p class="text-gray-700">
+                    Chartered Accountant with [X] years of experience in statutory audit, taxation, GST advisory, and financial consulting. 
+                    Proven track record of delivering significant tax savings and compliance solutions for businesses and high-net-worth individuals.
+                </p>
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-6 print-section">
+                <h2 class="text-xl font-bold mb-3 border-b border-gray-300">Professional Experience</h2>
+                
+                <div class="mb-4">
+                    <h3 class="font-semibold">Senior Chartered Accountant</h3>
+                    <p class="text-gray-600">[Current/Last Firm Name] • [Year] - Present</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
+                        <li>Led statutory audits for companies with turnover up to ₹100 crore</li>
+                        <li>Managed tax planning saving clients ₹2+ crore annually</li>
+                        <li>Advised on GST compliance for 50+ businesses</li>
+                    </ul>
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="font-semibold">Chartered Accountant</h3>
+                    <p class="text-gray-600">[Previous Firm Name] • [Year] - [Year]</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
+                        <li>Conducted internal audits and compliance reviews</li>
+                        <li>Prepared and reviewed financial statements</li>
+                        <li>Provided tax advisory services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education & Credentials -->
+            <div class="mb-6 print-section">
+                <h2 class="text-xl font-bold mb-3 border-b border-gray-300">Education & Credentials</h2>
+                
+                <div class="mb-3">
+                    <h3 class="font-semibold">Chartered Accountancy</h3>
+                    <p class="text-gray-600">The Institute of Chartered Accountants of India</p>
+                    <p class="text-gray-600">Membership No: XXXXXX • [Year of Membership]</p>
+                </div>
+
+                <div class="mb-3">
+                    <h3 class="font-semibold">Articleship</h3>
+                    <p class="text-gray-600">[Articleship Firm Name] • [Year] - [Year]</p>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold">Certifications</h3>
+                    <ul class="list-disc list-inside text-gray-700 mt-1">
+                        <li>GST Practitioner</li>
+                        <li>Insolvency Professional</li>
+                        <li>IFRS Certification</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="mb-6 print-section">
+                <h2 class="text-xl font-bold mb-3 border-b border-gray-300">Areas of Expertise</h2>
+                <div class="grid grid-cols-2 gap-2 text-gray-700">
+                    <div>• Statutory Audit</div>
+                    <div>• Direct Taxation</div>
+                    <div>• GST Advisory</div>
+                    <div>• Corporate Compliance</div>
+                    <div>• Financial Reporting</div>
+                    <div>• Due Diligence</div>
+                    <div>• MIS Reporting</div>
+                    <div>• Forensic Accounting</div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="print-section">
+                <h2 class="text-xl font-bold mb-3 border-b border-gray-300">Contact Information</h2>
+                <div class="grid grid-cols-2 gap-4 text-gray-700">
+                    <div>
+                        <strong>Phone:</strong> +91 XXXXX XXXXX<br>
+                        <strong>Email:</strong> email@example.com
+                    </div>
+                    <div>
+                        <strong>Office:</strong> [Address]<br>
+                        <strong>City, State:</strong> PIN Code
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden no-print">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4">
+            <div class="text-center">
+                <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <h3 class="text-2xl font-bold mb-2">Message Sent!</h3>
+                <p class="text-gray-600 mb-6">Thank you for your inquiry. I will get back to you within 24 hours.</p>
+                <button onclick="closeSuccessModal()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-800 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            // Save preference to localStorage
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // Initialize dark mode from localStorage
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            if (!name || !email) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.classList.add('loading');
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Show success modal
+                document.getElementById('successModal').classList.remove('hidden');
+                
+                // Reset form
+                this.reset();
+                
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.classList.remove('loading');
+            }, 1500);
+        });
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        // Download resume functionality
+        function downloadResume() {
+            // Show printable resume and trigger print
+            const printableResume = document.getElementById('printableResume');
+            const originalDisplay = printableResume.style.display;
+            
+            printableResume.style.display = 'block';
+            window.print();
+            printableResume.style.display = originalDisplay;
+        }
+
+        // vCard download
+        function downloadVCard() {
+            const vCard = `BEGIN:VCARD
+VERSION:3.0
+FN:CA [Full Name]
+ORG:Chartered Accountant
+TITLE:Chartered Accountant
+TEL:+91XXXXXXXXXX
+EMAIL:email@example.com
+URL:https://example.com
+ADR:;;[Office Address];[City];[State];[PIN Code];India
+NOTE:ICAI Membership: XXXXXX
+END:VCARD`;
+            
+            const blob = new Blob([vCard], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ca-contact.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+
+        // Add fade-in class to sections
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+        });
+    </script>
+</body>
+</html>
